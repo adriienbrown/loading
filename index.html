@@ -2,20 +2,42 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<title>BERLIN 1933</title>
 <style>
-  body { margin:0; height:100vh; display:flex; flex-direction:column;
+  body { margin:0; height:100vh; overflow:hidden; display:flex; flex-direction:column;
          justify-content:center; align-items:center; text-align:center;
-         background:radial-gradient(#2a241e, #000);
-         color:#dccdaa; font-family:'Times New Roman', serif; }
+         background:#000; color:#dccdaa; font-family:'Times New Roman', serif; }
+  #fond { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;
+          background:url('fond.jpg') center/cover no-repeat;
+          -webkit-filter:grayscale(100%) brightness(40%);
+          filter:grayscale(100%) brightness(40%); }
   h1 { color:#c9a558; font-size:64px; margin:0; letter-spacing:6px; }
   .ligne { width:300px; height:3px; background:#7a1f1f; margin:20px; }
+  iframe { position:absolute; left:-500px; border:0; }
 </style>
 </head>
 <body>
+  <div id="fond"></div>
+
   <h1>BERLIN · 1933</h1>
   <div class="ligne"></div>
   <p>Serious RP</p>
   <p>Chargement en cours...</p>
   <p>discord.gg/8TUqtA3GTf</p>
+
+  <iframe id="lecteur" width="200" height="200" allow="autoplay"></iframe>
+
+  <script>
+    // Colle ton lien YouTube complet entre les guillemets
+    var lien = "https://youtu.be/Y4lbICvjEpc";
+
+    var trouve = lien.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
+    if (trouve) {
+      var id = trouve[1];
+      document.getElementById("lecteur").src =
+        "https://www.youtube.com/embed/" + id +
+        "?autoplay=1&loop=1&playlist=" + id;
+    }
+  </script>
 </body>
 </html>
