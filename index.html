@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<title>BERLIN 1933</title>
+<title>BERLIN MACHINE</title>
 <style>
   body { margin:0; height:100vh; overflow:hidden; display:flex; flex-direction:column;
          justify-content:center; align-items:center; text-align:center;
@@ -13,6 +13,11 @@
           -webkit-filter:grayscale(100%) brightness(40%);
           filter:grayscale(100%) brightness(40%); }
   h1 { color:#c9a558; font-size:90px; margin:0; letter-spacing:10px; }
+  #barre { width:500px; height:22px; margin-top:30px; padding:3px;
+           border:2px solid #c9a558; background:rgba(0,0,0,0.7); }
+  #remplissage { width:0; height:100%; background:#7a1f1f;
+                 -webkit-transition:width 0.5s; transition:width 0.5s; }
+  #pourcent { font-size:24px; margin-top:8px; }
   .ligne { width:500px; height:4px; background:#7a1f1f; margin:30px; }
   p { font-size:32px; margin:12px; letter-spacing:2px; }
   iframe { position:absolute; left:-500px; border:0; }
@@ -21,9 +26,11 @@
 <body>
   <div id="fond"></div>
 
-  <h1>BERLIN · 1933</h1>
+  <h1>BERLIN MACHINE</h1>
+  <div id="barre"><div id="remplissage"></div></div>
+  <div id="pourcent">0 %</div>
   <div class="ligne"></div>
-  <p>Serious RP</p>
+  <p>Serveur DarkRP</p>
   <p>Chargement en cours...</p>
   <p>discord.gg/8TUqtA3GTf</p>
 
@@ -40,12 +47,28 @@
       lecteur.src = "https://www.youtube.com/embed/" + id +
         "?autoplay=1&enablejsapi=1&loop=1&playlist=" + id;
 
-      // Répété chaque seconde, car le lecteur met du temps à démarrer
       setInterval(function () {
         lecteur.contentWindow.postMessage(JSON.stringify(
           { event: "command", func: "setVolume", args: [volume] }), "*");
       }, 1000);
     }
+
+    var total = 0, valeur = 0;
+
+    // Fonctions appelées par Garry's Mod
+    function SetFilesTotal(n) { total = n; }
+    function SetFilesNeeded(n) {
+      if (total > 0) afficher(Math.round((total - n) / total * 100));
+    }
+
+    function afficher(p) {
+      valeur = Math.max(valeur, Math.min(p, 100));
+      document.getElementById("remplissage").style.width = valeur + "%";
+      document.getElementById("pourcent").innerHTML = valeur + " %";
+    }
+
+    // Avance toute seule jusqu'à 95 %
+    setInterval(function () { if (valeur < 95) afficher(valeur + 1); }, 600);
   </script>
 </body>
 </html>
