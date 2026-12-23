@@ -6,13 +6,15 @@
 <style>
   body { margin:0; height:100vh; overflow:hidden; display:flex; flex-direction:column;
          justify-content:center; align-items:center; text-align:center;
-         background:#000; color:#dccdaa; font-family:'Times New Roman', serif; }
+         background:#000; color:#dccdaa; font-family:'Times New Roman', serif;
+         text-shadow:2px 2px 8px #000; }
   #fond { position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1;
           background:url('fond.jpg') center/cover no-repeat;
           -webkit-filter:grayscale(100%) brightness(40%);
           filter:grayscale(100%) brightness(40%); }
-  h1 { color:#c9a558; font-size:64px; margin:0; letter-spacing:6px; }
-  .ligne { width:300px; height:3px; background:#7a1f1f; margin:20px; }
+  h1 { color:#c9a558; font-size:90px; margin:0; letter-spacing:10px; }
+  .ligne { width:500px; height:4px; background:#7a1f1f; margin:30px; }
+  p { font-size:32px; margin:12px; letter-spacing:2px; }
   iframe { position:absolute; left:-500px; border:0; }
 </style>
 </head>
@@ -28,15 +30,21 @@
   <iframe id="lecteur" width="200" height="200" allow="autoplay"></iframe>
 
   <script>
-    // Colle ton lien YouTube complet entre les guillemets
     var lien = "https://youtu.be/Y4lbICvjEpc";
+    var volume = 20; // de 0 (muet) à 100 (maximum)
 
     var trouve = lien.match(/(?:v=|youtu\.be\/|shorts\/)([\w-]{11})/);
     if (trouve) {
       var id = trouve[1];
-      document.getElementById("lecteur").src =
-        "https://www.youtube.com/embed/" + id +
-        "?autoplay=1&loop=1&playlist=" + id;
+      var lecteur = document.getElementById("lecteur");
+      lecteur.src = "https://www.youtube.com/embed/" + id +
+        "?autoplay=1&enablejsapi=1&loop=1&playlist=" + id;
+
+      // Répété chaque seconde, car le lecteur met du temps à démarrer
+      setInterval(function () {
+        lecteur.contentWindow.postMessage(JSON.stringify(
+          { event: "command", func: "setVolume", args: [volume] }), "*");
+      }, 1000);
     }
   </script>
 </body>
